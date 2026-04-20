@@ -1,0 +1,876 @@
+\documentclass[9pt,letterpaper]{article}
+
+% ── Geometry ──
+\usepackage[margin=1.5cm]{geometry}
+
+% ── Fonts & Encoding ──
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+
+% ── Layout ──
+\usepackage{multicol}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{parskip}
+
+% ── Tables ──
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{longtable}
+
+% ── Math Symbols ──
+\usepackage{amssymb}
+
+% ── Colors & Boxes ──
+\usepackage[dvipsnames]{xcolor}
+\usepackage[framemethod=TikZ]{mdframed}
+
+% ── Hyperlinks ──
+\usepackage[hidelinks,bookmarks=true,pdfstartview=FitH]{hyperref}
+
+% ── Compact Spacing ──
+\setlength{\parskip}{1pt plus 0.5pt}
+\setlength{\parindent}{0pt}
+\setlength{\columnsep}{0.4cm}
+\setlength{\multicolsep}{2pt}
+
+% ── List Spacing ──
+\setlist{nosep,leftmargin=1.2em,topsep=0pt,parsep=0pt,partopsep=0pt}
+
+% ── Section Formatting ──
+\definecolor{secblue}{HTML}{2C5F8A}
+\definecolor{subsecblue}{HTML}{3A7CB8}
+\definecolor{subsubgray}{HTML}{4A6A80}
+\definecolor{boxbg}{HTML}{EBF0F5}
+\definecolor{quotebg}{HTML}{FFF8E1}
+\definecolor{essaybg}{HTML}{E8F5E9}
+
+\titleformat{\section}{\normalsize\bfseries\color{secblue}}{\thesection}{0.5em}{}
+\titleformat{\subsection}{\small\bfseries\color{subsecblue}}{\thesubsection}{0.4em}{}
+\titleformat{\subsubsection}{\footnotesize\bfseries\color{subsubgray}}{\thesubsubsection}{0.3em}{}
+\titlespacing*{\section}{0pt}{4pt}{2pt}
+\titlespacing*{\subsection}{0pt}{3pt}{1pt}
+\titlespacing*{\subsubsection}{0pt}{2pt}{1pt}
+
+% ── Header/Footer ──
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\footnotesize\thepage}
+
+% ── Box Environments ──
+\mdfdefinestyle{keybox}{%
+  backgroundcolor=boxbg,
+  linewidth=0.5pt,
+  linecolor=secblue,
+  roundcorner=3pt,
+  innertopmargin=3pt,
+  innerbottommargin=3pt,
+  innerleftmargin=4pt,
+  innerrightmargin=4pt,
+  skipabove=3pt,
+  skipbelow=2pt
+}
+
+\mdfdefinestyle{quotebox}{%
+  backgroundcolor=quotebg,
+  linewidth=0.5pt,
+  linecolor=orange!60!black,
+  roundcorner=2pt,
+  innertopmargin=2pt,
+  innerbottommargin=2pt,
+  innerleftmargin=4pt,
+  innerrightmargin=4pt,
+  skipabove=2pt,
+  skipbelow=2pt
+}
+
+\mdfdefinestyle{essaybox}{%
+  backgroundcolor=essaybg,
+  linewidth=0.5pt,
+  linecolor=green!40!black,
+  roundcorner=3pt,
+  innertopmargin=3pt,
+  innerbottommargin=3pt,
+  innerleftmargin=4pt,
+  innerrightmargin=4pt,
+  skipabove=3pt,
+  skipbelow=2pt
+}
+
+% ── Compact Table Type ──
+\newcolumntype{Y}{>{\raggedright\arraybackslash\footnotesize}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash\footnotesize}p{#1}}
+
+% ── Shorthand ──
+\newcommand{\qtmark}[1]{\begin{mdframed}[style=quotebox]\footnotesize #1\end{mdframed}}
+\newcommand{\keydef}[1]{\begin{mdframed}[style=keybox]\footnotesize #1\end{mdframed}}
+\newcommand{\essaydef}[1]{\begin{mdframed}[style=essaybox]\footnotesize #1\end{mdframed}}
+
+\begin{document}
+
+% ── TITLE ──
+\begin{center}
+{\large\bfseries\color{secblue} HIST2250 -- FINAL EXAM OPEN-BOOK NOTES}\\[2pt]
+{\footnotesize Winter 2026 \textbar{} University of Guelph \textbar{} Environment \& History}
+\end{center}
+
+\vspace{-4pt}
+\tableofcontents
+\vspace{2pt}
+
+% ============================================================
+% PAGE 1: EXAM STRATEGY
+% ============================================================
+\section{Exam Strategy}
+\begin{multicols}{2}
+
+\subsection{Time Management}
+\begin{center}\footnotesize
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Phase} & \textbf{Time}\\
+\midrule
+Read all questions & 5 min\\
+Short answers ($\times$4) & 40 min (10 each)\\
+Long answers ($\times$2) & 60 min (30 each)\\
+Review \& polish & 15 min\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{DECC Formula (Short Answers)}
+\keydef{%
+\textbf{D}efine the concept clearly\\
+\textbf{E}xample with specific historical detail\\
+\textbf{C}ite a specific source (Author, Title, p.\,XX)\\
+\textbf{C}onnect to a broader course theme%
+}
+
+\subsection{T-BBB-C Formula (Long Answers)}
+\keydef{%
+\textbf{T}hesis -- clear argument in first paragraph\\
+\textbf{B}ody 1 -- first point + evidence + citation\\
+\textbf{B}ody 2 -- second point + evidence + citation\\
+\textbf{B}ody 3 -- third point + evidence + citation\\
+\textbf{C}onclusion -- restate thesis, broader significance%
+}
+
+\subsection{Common Mistakes}
+\begin{center}\footnotesize
+\begin{tabular}{@{}p{2.8cm}p{3.9cm}@{}}
+\toprule
+\textbf{Mistake} & \textbf{Fix}\\
+\midrule
+Too short & Hit word count. Plan points first.\\
+No citations / no pages & Min 1 per short, 3 per long. Always include p.\,XX\\
+Typos on proper nouns & Check: Indigenous, European, Gilio-Whitaker, Steinberg\\
+Too stylized / lecture-like & Plain, direct prose. No TED talk style.\\
+Rhetorical questions & Replace with declarative statements\\
+Vague generalizations & Name the place, people, date, source\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Pre-Submission Checklist}
+\begin{itemize}[leftmargin=1em]
+\item[$\square$] Every short answer has a citation
+\item[$\square$] Every essay has a clear thesis
+\item[$\square$] Used 3+ sources per essay
+\item[$\square$] Connected to course themes
+\item[$\square$] Checked spelling of names/terms
+\item[$\square$] Re-read for clarity
+\end{itemize}
+
+\subsection{Citation Format}
+\keydef{%
+\textbf{In-text:} (Author, \emph{Title}, p.\,XX)\\
+\textbf{Examples:}\\
+(Gilio-Whitaker, \emph{As Long as Grass Grows}, p.\,38)\\
+(Steinberg, \emph{Down to Earth}, p.\,203)\\
+(Murton, ``Canadians and Their Natural Environment,'' p.\,249)\\
+(Klein, \emph{This Changes Everything}, p.\,294)%
+}
+
+\end{multicols}
+
+\newpage
+% ============================================================
+% PAGES 2-3: CITATION CHEAT SHEET
+% ============================================================
+\section{Citation Cheat Sheet}
+\begin{multicols}{2}
+
+\subsection{Gilio-Whitaker, \emph{As Long as Grass Grows}}
+{\footnotesize
+\begin{tabularx}{\columnwidth}{@{}P{0.9cm}P{2.2cm}Y@{}}
+\toprule
+\textbf{Pg} & \textbf{Topic} & \textbf{Key Detail}\\
+\midrule
+12 & Settler col. + EJ & Settler colonialism IS environmental injustice; \textbf{extractivism}\\
+13 & Mni Wiconi & \textbf{``Water is life''}; what does EJ look like with Indigenous peoples at center\\
+15 & Warren County 1982 & Birth of \textbf{EJ movement} --- PCB landfill protests, NC\\
+27 & Kyle Powys Whyte & \textbf{Systems of responsibility} --- EJ as disruption of responsibilities connecting humans, nonhumans, ecosystems\\
+36 & Dispossession & Origin of environmental injustice is the \textbf{dispossession of land}\\
+38--39 & Settler col. as EJ & Environmental \textbf{deprivation} = actions blocking Native access to life-giving resources\\
+50--51 & Structural genocide & Settler colonialism as \textbf{genocidal}; structural genocide\\
+53--54 & Echo-Hawk painting & \textbf{Resource-based} vs \textbf{relationship-based} approaches to environment\\
+59 & Buffalo extermination & Deliberate destruction of herds; \textbf{General Sherman} + railroads\\
+64--65 & Navajo uranium & \textbf{Kerr-McGee}; miners given \textbf{no safety equipment}; radioactive contamination\\
+68 & Ecocide & \textbf{1,322 Superfund sites} on Indian lands (2014)\\
+69 & Fossil fuels & Extraction as a \textbf{``Faustian bargain''}\\
+70 & Original instructions & Natural laws governing \textbf{reciprocity} between humans and environment\\
+73--75 & Food as medicine & \textbf{Colville people} health; \textbf{diabetes epidemic} linked to diet colonization\\
+83--84 & Water + Standing Rock & \textbf{\#NoDAPL}; threat to \textbf{Ogallala Aquifer}; Keystone XL\\
+91--92 & Env. movement origins & Carson, \textbf{Earth Day} --- mainstream environmentalism's origins\\
+93--95 & Parks + removal & National parks built on \textbf{Indigenous removal} (Yellowstone, Yosemite)\\
+97 & Yosemite & Managed by \textbf{Native peoples for centuries} before becoming park\\
+100 & Muir's racism & Muir's \textbf{racist views} of California Indians\\
+103 & ``Crying Indian'' & \textbf{Iron Eyes Cody was Italian}; ecological Indian \textbf{stereotype}\\
+109 & Climate justice & Indigenous peoples on \textbf{frontlines} of climate movement\\
+111 & Sacred Stone Camp & \textbf{LaDonna Brave Bull Allard} founded camp at Standing Rock\\
+119 & Idle No More & \textbf{Idle No More} (2012, Canada); led by \textbf{Indigenous women}\\
+\bottomrule
+\end{tabularx}
+}
+
+\subsection{Murton, \emph{Canadians and Their Natural Environment}}
+{\footnotesize
+\begin{tabularx}{\columnwidth}{@{}P{1.2cm}P{2.2cm}Y@{}}
+\toprule
+\textbf{Pg} & \textbf{Topic} & \textbf{Key Detail}\\
+\midrule
+137 & Red River Rebellion & ``\textbf{Nothing would get in the way} of its plan to exploit the land''\\
+141--42 & Niagara Falls & \textbf{``Free Niagara'' movement} --- commodification vs preservation\\
+249--51 & Neo-liberalism & Defunding regulation, deregulation, privatization\\
+279 & High modernism & Faith in science/tech to reorder nature through centralized planning\\
+\bottomrule
+\end{tabularx}
+}
+
+\subsection{Steinberg, \emph{Down to Earth}}
+{\footnotesize
+\begin{tabularx}{\columnwidth}{@{}P{1.2cm}P{2.2cm}Y@{}}
+\toprule
+\textbf{Ch (Pg)} & \textbf{Title} & \textbf{Key Detail}\\
+\midrule
+Ch\,7 (99--113) & Extracting the New South & Cotton monoculture, boll weevil, sharecropping, game laws (p.\,106--109)\\
+Ch\,10 (155) & Death of the Organic City & Pigs, night soil, Jane Addams, urban ecology\\
+Ch\,11 (172--186) & Moveable Feast & California agriculture, refrigerated railroad, Sunkist, hydraulic society\\
+Ch\,13 (203) & America in Black and Green & Turf grass, suburbs, tetraethyl lead, Midgley, Alice Hamilton\\
+Ch\,14 (225) & Throwaway Society & Alfred Sloan, planned obsolescence, Fresh Kills, Keep America Beautiful\\
+\bottomrule
+\end{tabularx}
+}
+
+\subsection{Klein, \emph{This Changes Everything}}
+{\footnotesize
+\begin{tabularx}{\columnwidth}{@{}P{1.2cm}P{2cm}Y@{}}
+\toprule
+\textbf{Pg} & \textbf{Topic} & \textbf{Key Detail}\\
+\midrule
+294--95 & Blockadia & Roving transnational conflict zone against extraction\\
+\bottomrule
+\end{tabularx}
+}
+
+\end{multicols}
+
+\newpage
+% ============================================================
+% PAGES 4-5: UNIT 11 + UNIT 12
+% ============================================================
+\section{Unit 11: Energy, Climate \& Indigenous EJ}
+\begin{multicols}{2}
+
+\subsection{Neo-Liberalism (Murton pp.\,249--251)}
+\begin{itemize}
+\item \textbf{Defunding} environmental agencies, \textbf{deregulation}, privatization
+\item Reagan removed Carter's solar panels from White House roof
+\item \textbf{Nixon paradox}: Republican who created EPA (1970), signed Clean Water Act --- yet vetoed it (Congress overrode)
+\item Neo-liberal logic: environmental protection = barrier to profit
+\end{itemize}
+
+\subsection{Climate Denial}
+\begin{itemize}
+\item Oil/gas industry knew about climate change since \textbf{1970s}
+\item Hid evidence like \textbf{tobacco industry} hid cancer links
+\item Industry shifted language: ``global warming'' $\to$ ``climate change'' (less scary)
+\item Funded think tanks to manufacture doubt
+\end{itemize}
+
+\subsection{Blockadia (Klein p.\,294--95)}
+\keydef{A \textbf{roving transnational conflict zone} where extractive industries meet resistance. Not a place but a \textbf{process} --- communities worldwide blocking pipelines, mines, fracking.}
+
+\subsection{Standing Rock / \#NoDAPL}
+\begin{itemize}
+\item \textbf{DAPL}: Dakota Access Pipeline, \textbf{1,172 miles}, crosses 4 states
+\item Originally routed near \textbf{Bismarck} (majority white) --- rerouted to cross near \textbf{Standing Rock Sioux Reservation}
+\item \textbf{Sacred Stone Camp}: April 2016, founded by \textbf{LaDonna Brave Bull Allard}
+\item Participants = ``\textbf{water protectors}'' not ``protestors''
+\item \textbf{Mni Wiconi} = ``Water is Life'' (Lakota)
+\item Largest gathering of Native nations in modern history
+\end{itemize}
+
+\subsection{Gilio-Whitaker's Core Argument}
+\keydef{%
+Must \textbf{Indigenize Environmental Justice}. Mainstream EJ (toxics, siting) is insufficient for Indigenous peoples. \textbf{Settler colonialism itself IS environmental injustice} (p.\,12, 38--39). ``Environmental deprivation'' (p.\,39) = removal from land, water, resources that sustain life and culture.%
+}
+
+\subsection{Ch 6: Women's Leadership}
+\begin{itemize}
+\item \textbf{WARN} (Women of All Red Nations)
+\item \textbf{Idle No More} (2012) --- Indigenous women-led movement, Canada
+\item Women as water protectors and land defenders
+\end{itemize}
+
+\subsection{Ch 7: Sacred Sites}
+\begin{itemize}
+\item \textbf{Lyng v.\ Northwest Indian Cemetery} (1988): Supreme Court ruled govt could destroy sacred sites on federal land even if it ``virtually destroyed'' religious practice
+\item Sacred sites lack legal protection under US law
+\end{itemize}
+
+\subsection{Ch 8: FPIC \& Ways Forward}
+\begin{itemize}
+\item \textbf{FPIC}: Free, Prior, and Informed Consent
+\item Sovereignty-based environmentalism
+\item Indigenous-led conservation models
+\end{itemize}
+
+\subsection{Freshwater Crises}
+\begin{itemize}
+\item \textbf{California drought}: agricultural overuse, aquifer depletion
+\item \textbf{Colorado River}: over-allocated, doesn't reach the sea
+\item \textbf{Walkerton, Ontario (2000)}: E.\,coli contamination, 7 deaths, neo-liberal deregulation gutted water testing (Murton p.\,249--251)
+\end{itemize}
+
+\subsection{Unit 11 Citable Quotes}
+\qtmark{%
+1. Settler colonialism IS environmental injustice --- not merely mismanagement but the structure of colonization itself (Gilio-Whitaker, p.\,12, 38--39)\\
+2. ``Environmental deprivation'' = actions blocking Native access to life-giving resources (Gilio-Whitaker, p.\,39)\\
+3. ``Water is Life'' / Mni Wiconi --- ``Native resistance is inextricably bound to worldviews centering the life-sustaining forces of the natural world'' (Gilio-Whitaker, p.\,13)\\
+4. ``Blockadia is not a specific location\ldots\ but a roving transnational conflict zone'' (Klein, p.\,294)\\
+5. Reagan removed Carter's solar panels --- symbol of neo-liberal rollback\\
+6. Neo-liberalism = defunding public services, deregulating industries, reducing govt responsibility for environment (Murton, p.\,249--251)%
+}
+
+\end{multicols}
+
+\newpage
+
+\section{Unit 12: Hurricane Katrina \& Environmental Justice}
+\begin{multicols}{2}
+
+\subsection{Key Facts}
+\begin{itemize}
+\item \textbf{August 29, 2005}: Katrina makes landfall
+\item \textbf{Category 5} over Gulf of Mexico, \textbf{Category 3} at landfall
+\item \textbf{Levees failed} --- engineered flood protection collapsed
+\item \textbf{80\% of New Orleans flooded}
+\item New Orleans sits \textbf{below sea level}
+\item \textbf{Ninth Ward}: predominantly Black community at \textbf{lowest elevation}
+\end{itemize}
+
+\subsection{Why People Couldn't Evacuate}
+\begin{itemize}
+\item No cars (poverty, public transit dependent)
+\item No money for hotels, gas, food
+\item Nowhere to go --- no social networks outside city
+\item Elderly, disabled, hospitalized left behind
+\end{itemize}
+
+\subsection{Government Failure}
+\begin{itemize}
+\item \textbf{FEMA} response catastrophically slow
+\item \textbf{Michael Brown}: FEMA director, no emergency management experience
+\item Bush: ``\textbf{Brownie, you're doin' a heck of a job}'' --- tone-deaf praise
+\item National Guard deployed late; Superdome conditions horrific
+\end{itemize}
+
+\subsection{Race \& Media}
+\begin{itemize}
+\item \textbf{Kanye West} on live TV: ``\textbf{George Bush doesn't care about Black people}''
+\item Media framing: Black people ``\textbf{looting}'' vs.\ white people ``\textbf{finding food}'' --- identical actions, racialized language
+\item Exposed deep racial inequality in American disaster response
+\end{itemize}
+
+\subsection{Pets \& Evacuation}
+\begin{itemize}
+\item Thousands \textbf{refused to evacuate} without their pets
+\item Shelters banned animals
+\item \textbf{PETS Act (2006)}: requires disaster plans to include pets/service animals
+\end{itemize}
+
+\subsection{EJ Analysis}
+\keydef{%
+\textbf{Sacrifice zones}: Ninth Ward as expendable community\\
+\textbf{Environmental racism}: race predicted flood exposure more than class\\
+\textbf{Gilio-Whitaker framework}: ``environmental deprivation'' (p.\,39) applies --- community stripped of livable environment\\
+\textbf{Who bears the cost?} Poorest, Blackest neighborhoods flooded worst and rebuilt last%
+}
+
+\subsection{Course Connections}
+\begin{itemize}
+\item \textbf{High modernism}: Levees = engineered ``control'' of nature that failed catastrophically
+\item \textbf{Tragedy of commons}: Coastal wetlands (natural flood buffer) destroyed for development
+\item \textbf{Externalized costs}: Fossil fuel emissions $\to$ stronger hurricanes; costs borne by poorest
+\item \textbf{Global warming}: Warmer Gulf = more energy for hurricanes
+\end{itemize}
+
+\subsection{Unit 12 Citable Quotes}
+\qtmark{%
+1. ``George Bush doesn't care about Black people'' --- Kanye West, Sept 2005\\
+2. ``Brownie, you're doin' a heck of a job'' --- George W.\ Bush to FEMA director\\
+3. Black ``looting'' vs.\ white ``finding'' --- AP/AFP photo captions\\
+4. 80\% of New Orleans flooded when levees failed\\
+5. Ninth Ward: lowest elevation, highest Black population, last to be rebuilt%
+}
+
+\end{multicols}
+
+\newpage
+% ============================================================
+% PAGES 6-7: A FIERCE GREEN FIRE
+% ============================================================
+\section{A Fierce Green Fire (Documentary)}
+\begin{multicols}{2}
+
+\subsection{Act 1: Conservation -- David Brower \& Sierra Club}
+\begin{itemize}
+\item \textbf{Hetch Hetchy}: Muir \textbf{LOST} --- valley dammed (1913)
+\item \textbf{Dinosaur National Monument}: Brower/Sierra Club \textbf{WON} --- stopped Echo Park Dam
+\item \textbf{Glen Canyon}: \textbf{Sacrificed} as compromise for Dinosaur --- Brower's \textbf{greatest regret}
+\item \textbf{Grand Canyon}: Sierra Club ads: ``\textbf{Should We Also Flood the Sistine Chapel\ldots}''
+\item IRS \textbf{revoked tax-exempt status} of Sierra Club --- \textbf{backfired}: membership surged
+\item Brower \textbf{ousted} from Sierra Club $\to$ founded \textbf{Friends of the Earth}
+\end{itemize}
+
+\subsection{Act 2: Environmentalism -- Carson to EPA}
+\begin{itemize}
+\item \textbf{Rachel Carson}, \emph{Silent Spring} (1962): DDT, bioaccumulation
+\item \textbf{Earth Day} (April 22, 1970): \textbf{20 million} people participated
+\item Nixon created \textbf{EPA} (1970)
+\item \textbf{DDT banned} 1972
+\item \textbf{Clean Water Act}: Nixon \textbf{vetoed}, Congress \textbf{overrode}
+\item \textbf{Love Canal}: \textbf{Hooker Chemical} dumped \textbf{20,000 tons} toxic waste; school + homes built on top
+\item \textbf{Lois Gibbs}: working-class mother who organized community
+\item First \textbf{Superfund site} (1980), led to \textbf{CERCLA} legislation
+\end{itemize}
+
+\subsection{Act 3: Radical Environmentalism}
+\begin{itemize}
+\item \textbf{Greenpeace}: direct action, bearing witness
+\item \textbf{Paul Watson}: left Greenpeace $\to$ founded \textbf{Sea Shepherd}
+\item Campaign against commercial \textbf{whaling}
+\item \textbf{Whaling moratorium} achieved through international pressure
+\end{itemize}
+
+\subsection{Act 4: Rainforest -- Chico Mendes}
+\begin{itemize}
+\item \textbf{Chico Mendes}: Brazilian \textbf{rubber tapper} and union leader
+\item Fought ranchers destroying Amazon rainforest
+\item \textbf{Assassinated December 22, 1988}
+\item Legacy: \textbf{extractive reserves} --- sustainable use areas protecting both people and forest
+\end{itemize}
+
+\subsection{Act 5: Climate -- Bill McKibben}
+\begin{itemize}
+\item \textbf{Bill McKibben}: \emph{The End of Nature} (1989) --- first popular book on climate change
+\item Founded \textbf{350.org} --- 350 ppm = safe CO$_2$ level
+\item Climate as the defining environmental issue
+\end{itemize}
+
+\subsection{Overarching Themes}
+\begin{enumerate}[leftmargin=1.5em]
+\item Environmentalism evolved from \textbf{conservation} $\to$ \textbf{regulation} $\to$ \textbf{direct action} $\to$ \textbf{global justice}
+\item Tension between \textbf{insider} (lobbying) and \textbf{outsider} (protest) strategies
+\item \textbf{Sacrifice}: leaders pay personal costs (Brower ousted, Mendes killed, Carson attacked)
+\item Environmental issues are \textbf{inseparable from social justice}
+\item \textbf{Local} struggles connect to \textbf{global} patterns
+\item Each generation builds on --- and reacts against --- the previous one
+\end{enumerate}
+
+\subsection{Citable Details}
+{\footnotesize
+\begin{tabularx}{\columnwidth}{@{}P{2cm}Y@{}}
+\toprule
+\textbf{Detail} & \textbf{Significance}\\
+\midrule
+Hetch Hetchy 1913 & Muir's loss galvanized preservation movement\\
+Glen Canyon sacrifice & Compromise politics; Brower's regret\\
+Silent Spring 1962 & Launched modern environmentalism\\
+Earth Day 1970 & 20M people; largest civic event in US history\\
+Love Canal 1978 & Working-class EJ; led to Superfund/CERCLA\\
+Mendes assassinated 1988 & Global South environmentalism; extractive reserves\\
+350 ppm & Scientific threshold for climate safety\\
+\bottomrule
+\end{tabularx}
+}
+
+\end{multicols}
+
+\newpage
+% ============================================================
+% PAGES 8-10: SHORT ANSWER BANK
+% ============================================================
+\section{Short Answer Bank (13 Entries)}
+\begin{multicols}{2}
+
+\subsection{1. Organic City (Steinberg p.\,155)}
+\keydef{%
+Pre-industrial cities where people lived alongside animals and waste in a functioning ecological loop. Pigs = ``\textbf{walking sewers}'' (ate garbage, fed the poor). \textbf{Night soil} (human waste) transported to farms as fertilizer; produce flowed back. Progressive reformers \textbf{Jane Addams} and \textbf{George E.\ Waring Jr.}\ dismantled this in name of sanitation --- working class lost the \textbf{urban commons}.\\
+\textbf{Theme}: Environmental ``reform'' has unequal class consequences.%
+}
+
+\subsection{2. Planned Obsolescence (Steinberg p.\,225)}
+\keydef{%
+\textbf{Alfred Sloan} (GM, \textbf{1927}) introduced annual model changes to ``\textbf{keep the consumer dissatisfied}.'' GE deliberately shortened lightbulb lifespans. \textbf{Fresh Kills} landfill (NYC) visible from space. \textbf{Keep America Beautiful} (American Can Co.\ + Owens-Illinois Glass) ran ``\textbf{Crying Indian}'' ad to shift blame to ``\textbf{litterbugs}'' instead of producers.\\
+\textbf{Theme}: Capitalism externalizes waste costs onto consumers and environment.%
+}
+
+\subsection{3. Rachel Carson / Silent Spring}
+\keydef{%
+\emph{Silent Spring} (1962) exposed dangers of \textbf{DDT}. Introduced concept of \textbf{ecology} --- inter-reliance of species --- to mainstream audiences. Chemical industry launched \textbf{gendered attacks}: ``overly-emotional alarmist,'' accused of being Communist. Led to \textbf{Earth Day 1970} (20M people), creation of \textbf{EPA}, DDT ban (1972).\\
+\textbf{Theme}: Science vs.\ industry; gender and credibility.%
+}
+
+\subsection{4. Preservation vs Conservation}
+\keydef{%
+\textbf{Muir} (preservation): nature has \textbf{intrinsic value}, protect wilderness from use. \textbf{Pinchot} (conservation): \textbf{wise use} of resources for ``the greatest good.'' \textbf{Both harmed Indigenous peoples}: Muir supported removing Natives from parks; Pinchot's forests displaced communities (Gilio-Whitaker, p.\,93--97). Wilderness as ``pristine'' erased thousands of years of Indigenous land management.\\
+\textbf{Theme}: Colonization as environmental history.%
+}
+
+\subsection{5. Dust Bowl / High Modernism}
+\keydef{%
+\textbf{Murton p.\,279}: \textbf{International Harvester} equipment enabled farmers to plow up ancient grasslands for \textbf{wheat monoculture}. Farmers were ``\textbf{speculators at heart}'' who believed ``\textbf{rain follows the plow}.'' 1930s drought $\to$ topsoil blew away. \textbf{Tragedy of commons}: no incentive for individual soil conservation. Govt responded with \textbf{Soil Conservation Act}. \textbf{High modernism}: overconfident belief technology conquers nature.\\
+\textbf{Theme}: Capitalism + hubris = ecological disaster.%
+}
+
+\subsection{6. Camping / Commodification of Wilderness}
+\keydef{%
+Evolution: \textbf{woodcraft} (frontier skills) $\to$ \textbf{Leave No Trace} (minimal impact). \textbf{Children's camps}: \textbf{appropriated and stereotyped Indigenous relationships} with environment. \textbf{Outdoor gear industry}: wilderness became a \textbf{consumer product}. Paradox: commodifying the ``escape from consumption.'' Customers largely \textbf{middle-class white}.\\
+\textbf{Theme}: Consumer alienation, Good Life.%
+}
+
+\subsection{7. Tetraethyl Lead (Steinberg p.\,203+)}
+\keydef{%
+\textbf{Thomas Midgley} (1921, GM DELCO lab) discovered tetraethyl lead as antiknock agent. Lead was \textbf{already known poisonous} --- Surgeon General wrote to DuPont chairman in \textbf{1922}. GM, DuPont, Standard Oil sold it as ``\textbf{Ethyl}'' brand. Govt studies \textbf{industry-funded}, downplayed risks. \textbf{Alice Hamilton} (Harvard) and \textbf{Yandell Henderson} (Yale) warned but were ignored. Lead deposited on soil $\to$ \textbf{nervous system damage in infants}. Midgley also invented \textbf{Freon} (first CFC).\\
+\textbf{Theme}: Govt-industry collusion to hide environmental toxins.%
+}
+
+\subsection{8. \#NoDAPL / ``Water is Life''}
+\keydef{%
+See Unit 11. Gilio-Whitaker p.\,1--13: DAPL rerouted from white Bismarck to Standing Rock. \textbf{Blockadia} (Klein p.\,294--95). Water protectors, Mni Wiconi, Sacred Stone Camp (LaDonna Brave Bull Allard, April 2016). Indigenizing EJ: not just environmental racism but \textbf{settler colonialism}.\\
+\textbf{Theme}: Indigenous EJ, sacrifice zones.%
+}
+
+\subsection{9. Columbian Exchange}
+\keydef{%
+Post-1492 biological exchange between Old/New Worlds. \textbf{Disease}: smallpox devastated Indigenous populations (up to 90\% mortality). \textbf{Beaver} as \textbf{keystone species}: fur trade drove near-extinction, collapsed entire ecosystems. \textbf{African agency}: Judith Carney showed enslaved Africans brought rice cultivation knowledge. \textbf{Culinary segregation}: racial hierarchies shaped food systems.\\
+\textbf{Theme}: Colonization as environmental history.%
+}
+
+\subsection{10. Shifting Baseline Syndrome}
+\keydef{%
+\textbf{Daniel Pauly} (1995): each generation accepts the depleted environment they inherit as ``normal.'' We \textbf{normalize destruction} because we lack memory of what came before. Example: cod fishery collapse --- each generation thought smaller catches were normal. Applies to deforestation, species loss, pollution.\\
+\textbf{Theme}: Why we fail to act --- amnesia enables destruction.%
+}
+
+\subsection{11. Cotton Monoculture / Slavery}
+\keydef{%
+\textbf{Steinberg p.\,99--113}: Cotton = monoculture dependent on \textbf{enslaved labor}. Soil exhaustion drove westward expansion of slavery. \textbf{Boll weevil} devastated cotton 1890s--1920s $\to$ Great Migration. \textbf{Sharecropping}: post-Civil War system kept Black farmers in debt bondage. \textbf{Game laws} (p.\,106--109): criminalized Black subsistence hunting, restricted access to nature.\\
+\textbf{Theme}: Race, capitalism, environment inseparable.%
+}
+
+\subsection{12. Disposable Diaper}
+\keydef{%
+\textbf{Smith-Howard}: disposable diapers didn't reduce labour --- just \textbf{displaced it} from households onto wildlife, land, water. \textbf{Gender dimensions}: 1970s debates intersected with feminist politics about childcare burden. Exemplifies \textbf{externalized costs}: producer profits, environment bears waste. Part of the \textbf{throwaway society} and \textbf{waste stream} crisis.\\
+\textbf{Theme}: Consumer alienation, gendered labor, externalities.%
+}
+
+\subsection{13. Walkerton Water Crisis}
+\keydef{%
+\textbf{May 2000}, Walkerton, Ontario: \textbf{E.\,coli O157:H7} contaminated water supply. \textbf{7 deaths}, 2,300+ ill. Caused by \textbf{neo-liberal deregulation} (Murton p.\,249--251): Ontario government privatized water testing, cut environmental ministry budget. Operators falsified records. Clean water = public good; privatization kills.\\
+\textbf{Theme}: Neo-liberalism, tragedy of commons, EJ.%
+}
+
+\end{multicols}
+
+\newpage
+% ============================================================
+% PAGES 11-13: 8 CROSS-UNIT THEMES
+% ============================================================
+\section{Eight Cross-Unit Themes}
+\begin{multicols}{2}
+
+\subsection{1. Environmental Justice \& Sacrifice Zones}
+\keydef{%
+\textbf{Definition}: Some communities bear disproportionate environmental burdens based on race, class, and colonialism. ``Sacrifice zones'' = areas deemed expendable for economic gain.%
+}
+\begin{itemize}
+\item \textbf{Love Canal}: working-class neighborhood built on toxic dump (Hooker Chemical)
+\item \textbf{Ninth Ward}: Black community at lowest elevation, flooded worst in Katrina
+\item \textbf{Standing Rock}: pipeline rerouted from white Bismarck to Indigenous land
+\item \textbf{Navajo uranium mining}: nuclear contamination on reservation land
+\end{itemize}
+\textbf{Key citations}: Gilio-Whitaker p.\,12, 38--39, 68--71, 1--13
+
+\subsection{2. Tragedy of the Commons}
+\keydef{%
+\textbf{Definition}: Shared resources depleted because individuals maximize personal gain without bearing full cost. BUT: Indigenous commons management worked for millennia --- the ``tragedy'' is a \emph{capitalist} problem.%
+}
+\begin{itemize}
+\item \textbf{Dust Bowl}: no incentive for individual farmers to conserve soil
+\item \textbf{Cod fishery}: each boat caught more until stocks collapsed
+\item \textbf{Coastal wetlands}: developers destroyed natural flood buffers (Katrina)
+\item \textbf{Colorado River}: over-allocated among states
+\end{itemize}
+\textbf{Key citations}: Murton p.\,279; Steinberg Ch\,7
+
+\subsection{3. Evolution of Environmentalism}
+\keydef{%
+\textbf{Definition}: Movement evolved through distinct phases, each responding to failures of the last. From elite conservation $\to$ mass regulation $\to$ radical action $\to$ global climate justice.%
+}
+\begin{itemize}
+\item \textbf{Conservation era}: Muir, Pinchot, national parks (excluded Indigenous)
+\item \textbf{Regulation era}: Carson, EPA, Clean Water Act, Earth Day
+\item \textbf{Radical era}: Greenpeace, Earth First!, direct action
+\item \textbf{Justice era}: EJ movement, Indigenizing environmentalism, climate justice
+\end{itemize}
+\textbf{Key citations}: \emph{A Fierce Green Fire} (all acts); Gilio-Whitaker p.\,38--39, 1--13; Klein p.\,294--95
+
+\subsection{4. Consumer Alienation \& ``The Good Life''}
+\keydef{%
+\textbf{Definition}: Industrialization severed consumers from nature. ``The Good Life'' (postwar suburbs, consumption) hides ecological costs. We don't see the destruction our lifestyle causes.%
+}
+\begin{itemize}
+\item \textbf{Organic city} $\to$ industrial city: nature becomes invisible
+\item \textbf{Planned obsolescence}: Sloan's annual models, throwaway culture
+\item \textbf{Keep America Beautiful}: blame consumers, not producers
+\item \textbf{Disposable diapers}: convenience displaces waste onto environment (Smith-Howard)
+\end{itemize}
+\textbf{Key citations}: Steinberg p.\,155, 225, Ch\,11; Smith-Howard
+
+\subsection{5. Capitalism, Government \& Env. Destruction}
+\keydef{%
+\textbf{Definition}: Capitalism externalizes environmental costs; government alternately enables and restrains destruction. Neo-liberalism removes restraints.%
+}
+\begin{itemize}
+\item \textbf{Nixon paradox}: created EPA but vetoed Clean Water Act
+\item \textbf{Reagan}: removed solar panels, defunded EPA, neo-liberal turn
+\item \textbf{Climate denial}: industry-funded doubt, tobacco playbook
+\item \textbf{Walkerton}: deregulation killed people
+\end{itemize}
+\textbf{Key citations}: Murton p.\,249--251; Klein p.\,294--95
+
+\subsection{6. Race, Gender \& Environment}
+\keydef{%
+\textbf{Definition}: Environmental burdens and benefits are distributed along lines of race and gender. Women and people of color lead resistance but face dismissal.%
+}
+\begin{itemize}
+\item \textbf{Carson}: gendered attacks on her credibility
+\item \textbf{Lois Gibbs}: working-class mother dismissed, then proved right
+\item \textbf{Katrina}: race shaped who flooded, who was rescued, media language
+\item \textbf{WARN / Idle No More}: Indigenous women leading environmental movements
+\end{itemize}
+\textbf{Key citations}: Gilio-Whitaker Ch\,6; Steinberg p.\,99--113
+
+\subsection{7. Colonization as Environmental History}
+\keydef{%
+\textbf{Definition}: European colonization was fundamentally an ecological event. Disease, species transfer, land transformation, and resource extraction reshaped continents.%
+}
+\begin{itemize}
+\item \textbf{Columbian Exchange}: disease, beaver trade, agricultural transformation
+\item \textbf{National parks}: ``wilderness'' created by removing Indigenous peoples
+\item \textbf{Red River / Metis}: govt expansion displaced Metis land use (Murton p.\,137)
+\item \textbf{Resource extraction}: uranium on Navajo land, pipelines near Standing Rock
+\end{itemize}
+\textbf{Key citations}: Gilio-Whitaker p.\,12, 38--39, 68--71; Murton p.\,137
+
+\subsection{8. Indigenous Environmental Justice}
+\keydef{%
+\textbf{Definition}: Gilio-Whitaker argues mainstream EJ is insufficient. Must \textbf{Indigenize} EJ: settler colonialism is the foundational environmental injustice. Sovereignty, treaty rights, and FPIC are central.%
+}
+\begin{itemize}
+\item \textbf{Environmental deprivation}: not just toxics but removal from land (p.\,39)
+\item \textbf{Lyng v.\ Northwest} (1988): sacred sites unprotected
+\item \textbf{Standing Rock}: water protectors, sovereignty, Blockadia
+\item \textbf{FPIC}: Free, Prior, Informed Consent as framework
+\end{itemize}
+\textbf{Key citations}: Gilio-Whitaker p.\,12, 38--39, 68--71, 1--13
+
+\end{multicols}
+
+\newpage
+% ============================================================
+% PAGES 14-16: 6 ESSAY TEMPLATES
+% ============================================================
+\section{Essay Templates (6 Pre-Built Outlines)}
+\begin{multicols}{2}
+
+\subsection{Essay 1: How Has EJ Evolved?}
+\essaydef{%
+\textbf{Thesis}: Environmental justice has evolved from localized toxics struggles to a global framework that increasingly centers Indigenous sovereignty, as shown by Love Canal, Katrina, and Standing Rock.%
+}
+\textbf{Body 1 --- Love Canal (Origins):}
+\begin{itemize}
+\item Hooker Chemical, 20,000 tons, Lois Gibbs
+\item Working-class, predominantly white community
+\item Led to Superfund/CERCLA 1980
+\item (Cite: \emph{A Fierce Green Fire}, Act 2)
+\end{itemize}
+\textbf{Body 2 --- Katrina (Race \& Class):}
+\begin{itemize}
+\item Ninth Ward, structural racism in flood exposure
+\item FEMA failure, media framing
+\item EJ = not just siting but systemic inequality
+\item (Cite: Gilio-Whitaker p.\,39 --- environmental deprivation)
+\end{itemize}
+\textbf{Body 3 --- Standing Rock (Indigenous EJ):}
+\begin{itemize}
+\item DAPL rerouted from Bismarck, water protectors
+\item Indigenizing EJ: settler colonialism IS env. injustice
+\item Sovereignty, FPIC, treaty rights
+\item (Cite: Gilio-Whitaker p.\,12, 38--39; Klein p.\,294)
+\end{itemize}
+\textbf{Conclusion}: EJ has deepened from toxics $\to$ structural racism $\to$ settler colonialism. Each case built on the last.
+
+\subsection{Essay 2: Neo-Liberalism's Role}
+\essaydef{%
+\textbf{Thesis}: Neo-liberal policies since the 1980s have systematically dismantled environmental protections, enabling climate denial and provoking grassroots resistance movements like Blockadia.%
+}
+\textbf{Body 1 --- Reagan \& Deregulation:}
+\begin{itemize}
+\item Removed Carter's solar panels, defunded EPA
+\item Contrast with Nixon who created EPA
+\item (Cite: Murton p.\,249--251)
+\end{itemize}
+\textbf{Body 2 --- Climate Denial:}
+\begin{itemize}
+\item Oil/gas knew since 1970s, tobacco playbook
+\item ``Global warming'' $\to$ ``climate change''
+\item Industry-funded think tanks
+\item (Cite: Murton p.\,249--251 on neo-liberal conditions enabling denial)
+\end{itemize}
+\textbf{Body 3 --- Blockadia \& Resistance:}
+\begin{itemize}
+\item Klein's ``roving transnational conflict zone'' (p.\,294)
+\item Standing Rock as Blockadia in action
+\item Communities vs.\ extractive industries
+\item (Cite: Klein p.\,294--95; Gilio-Whitaker p.\,1--13)
+\end{itemize}
+\textbf{Conclusion}: Neo-liberalism created the conditions for both climate crisis and the resistance movements opposing it.
+
+\subsection{Essay 3: Indigenizing EJ}
+\essaydef{%
+\textbf{Thesis}: Gilio-Whitaker argues that mainstream EJ must be Indigenized because settler colonialism --- not merely toxics exposure --- is the foundational environmental injustice facing Indigenous peoples.%
+}
+\textbf{Body 1 --- Limits of Mainstream EJ:}
+\begin{itemize}
+\item Mainstream EJ: toxics, siting, procedural justice
+\item Insufficient for Indigenous peoples (p.\,15)
+\item Doesn't address sovereignty or treaty rights
+\item (Cite: Gilio-Whitaker p.\,12, 15, 73--75)
+\end{itemize}
+\textbf{Body 2 --- Environmental Deprivation:}
+\begin{itemize}
+\item Not just toxics but removal from land, water, culture
+\item Settler colonialism IS environmental injustice (p.\,38--39)
+\item National parks displaced Indigenous peoples (p.\,91--97)
+\item (Cite: Gilio-Whitaker p.\,38--39, 93--97)
+\end{itemize}
+\textbf{Body 3 --- Ways Forward:}
+\begin{itemize}
+\item FPIC (p.\,109), sovereignty (p.\,111)
+\item Standing Rock as model: water protectors, Mni Wiconi
+\item Indigenous-led conservation
+\item (Cite: Gilio-Whitaker p.\,109, 119)
+\end{itemize}
+\textbf{Conclusion}: Indigenizing EJ reframes the entire struggle around sovereignty and decolonization.
+
+\subsection{Essay 4: Katrina Compared to Other EJ}
+\essaydef{%
+\textbf{Thesis}: Hurricane Katrina exemplifies how environmental injustice operates through intersecting systems of race, class, and government failure, paralleling patterns visible in Love Canal and Standing Rock.%
+}
+\textbf{Body 1 --- Katrina as EJ:}
+\begin{itemize}
+\item Ninth Ward, below sea level, Black community
+\item Levee failure = high modernism's collapse
+\item (Cite: Gilio-Whitaker p.\,39)
+\end{itemize}
+\textbf{Body 2 --- Parallel to Love Canal:}
+\begin{itemize}
+\item Both: marginalized community, government failure, grassroots response
+\item Difference: Katrina added racial dimension
+\item (Cite: \emph{A Fierce Green Fire})
+\end{itemize}
+\textbf{Body 3 --- Parallel to Standing Rock:}
+\begin{itemize}
+\item Both: sacrifice zones, racialized risk
+\item Katrina = environmental racism; Standing Rock = settler colonialism
+\item (Cite: Gilio-Whitaker p.\,12, 38--39; Klein p.\,294)
+\end{itemize}
+\textbf{Conclusion}: EJ cases share structural patterns but Indigenous cases require distinct (Indigenized) framework.
+
+\subsection{Essay 5: Consumer-Nature Relationship}
+\essaydef{%
+\textbf{Thesis}: The relationship between American consumers and nature has shifted from intimate dependence in the organic city to alienated destruction through industrial capitalism and throwaway culture.%
+}
+\textbf{Body 1 --- Organic City:}
+\begin{itemize}
+\item Pre-industrial: embedded in nature, seasonal rhythms
+\item Waste recycled, food local
+\item (Cite: Steinberg p.\,155)
+\end{itemize}
+\textbf{Body 2 --- The ``Good Life'':}
+\begin{itemize}
+\item Postwar suburbs, mass consumption
+\item Nature becomes invisible, hidden behind supply chains
+\item (Cite: Steinberg Ch\,11, p.\,172--186)
+\end{itemize}
+\textbf{Body 3 --- Throwaway Culture:}
+\begin{itemize}
+\item Planned obsolescence (Sloan, p.\,225)
+\item Disposable diapers, Fresh Kills landfill
+\item Keep America Beautiful: blame the consumer
+\item (Cite: Steinberg p.\,225; Smith-Howard)
+\end{itemize}
+\textbf{Conclusion}: Each stage increased alienation from nature while accelerating environmental destruction.
+
+\subsection{Essay 6: Preservation vs Conservation vs Indigenous}
+\essaydef{%
+\textbf{Thesis}: Both preservation and conservation, while differing in approach, shared a colonial foundation that excluded Indigenous peoples from environmental governance --- a failure that Gilio-Whitaker's framework exposes and seeks to remedy.%
+}
+\textbf{Body 1 --- Preservation (Muir):}
+\begin{itemize}
+\item Nature has intrinsic value, no human use
+\item National parks required removing Indigenous peoples
+\item Wilderness Act 1964 erased Indigenous presence
+\item (Cite: Gilio-Whitaker p.\,91--92, 97)
+\end{itemize}
+\textbf{Body 2 --- Conservation (Pinchot):}
+\begin{itemize}
+\item ``Wise use'' for ``greatest good''
+\item National forests displaced communities
+\item Both Muir \& Pinchot: nature = empty of people
+\item (Cite: Gilio-Whitaker p.\,93--95)
+\end{itemize}
+\textbf{Body 3 --- Indigenous Alternative:}
+\begin{itemize}
+\item Indigenous peoples managed land for millennia
+\item FPIC, sovereignty, environmental self-determination
+\item Standing Rock: protection through occupation, not exclusion
+\item (Cite: Gilio-Whitaker p.\,103, 109, 119)
+\end{itemize}
+\textbf{Conclusion}: A truly just environmentalism must move beyond the Muir/Pinchot binary to center Indigenous sovereignty.
+
+\end{multicols}
+
+\vfill
+\begin{center}
+\footnotesize\color{gray} HIST2250 Final Exam Open-Book Notes --- Winter 2026 --- Good luck!
+\end{center}
+
+\end{document}
